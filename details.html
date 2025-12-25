@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate UI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+  @media (min-width:640px){ body{display:none} }
+  ::-webkit-scrollbar{display:none}
+
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+  }
+
+  .glass {
+    background: rgba(255,255,255,.18);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255,255,255,.35);
+  }
+
+  .badge {
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(10px);
+  }
+
+  .card {
+    border-radius:26px;
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+  }
+</style>
+</head>
+<body class="bg-[#f9f9f9]">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { scrollbar-width: none; }
+</style>
+
+
+
+  <div class="  m-0 pt-[150px]">
+
+<!-- ================= MOBILE NAVBAR ================= -->
+
+         <div id="mobileNavbar"
+  class="fixed top-0 left-0 w-full z-[1000]  bg-[#f9f9f9]
+         px-2 pt-2 transition-all duration-300 md:hidden rounded-3xl shadow-sm">
+
+  <div class="flex items-center justify-between">
+    <img src="imgg/Evera Development.png"
+         class="max-h-[52px] object-contain"
+         alt="Logo">
+
+    <div class="flex items-center gap-4 text-[22px] text-gray-900">
+      <a href="https://wa.me/+97180030033"><i class="bi bi-whatsapp"></i></a>
+      <a href="#"><i class="bi bi-search"></i></a>
+      <a href="tel:+97180030033"><i class="bi bi-telephone"></i></a>
+      <i class="bi bi-list cursor-pointer" id="menuToggle"></i>
+    </div>
+  </div>
+
+  <div class="h-px bg-gray-300 my-2"></div>
+
+  <div class="flex gap-6 overflow-x-auto whitespace-nowrap pb-3 text-[15px] scrollbar-hide">
+    <a href="#" class="hover:opacity-70">Buy</a>
+    <a href="#" class="hover:opacity-70">Rent</a>
+    <a href="#" class="hover:opacity-70">Projects</a>
+    <a href="#" class="hover:opacity-70">Developers</a>
+    <a href="#" class="hover:opacity-70">Services</a>
+    <a href="#" class="hover:opacity-70">About</a>
+    <a href="#" class="hover:opacity-70">Blog</a>
+    <a href="#" class="hover:opacity-70">Contact</a>
+  </div>
+</div>
+
+<!-- ================= FULLSCREEN MENU ================= -->
+<div id="fullscreenMenu"
+  class="fixed top-0 left-0 w-full h-0 opacity-0 overflow-hidden
+         bg-white z-[2000] transition-all duration-300 flex flex-col">
+
+  <div class="flex items-center justify-between px-6 py-4 border-b border-gray-300">
+    <img src="img/Rekaz_Al_Dar-removebg-preview.png" class="max-h-[50px]">
+    <i id="menuClose" class="bi bi-x-lg text-2xl cursor-pointer"></i>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+
+    <details class="border-b border-gray-300 pb-3">
+      <summary class="flex justify-between items-center text-lg cursor-pointer">
+        Buy <i class="bi bi-plus"></i>
+      </summary>
+      <div class="mt-3 space-y-2 text-gray-600">
+        <a href="#">Apartments</a>
+        <a href="#">Villas</a>
+        <a href="#">See All</a>
+      </div>
+    </details>
+
+    <details class="border-b border-gray-300 pb-3">
+      <summary class="flex justify-between items-center text-lg cursor-pointer">
+        Rent <i class="bi bi-plus"></i>
+      </summary>
+      <div class="mt-3 space-y-2 text-gray-600">
+        <a href="#">Monthly</a>
+        <a href="#">Yearly</a>
+      </div>
+    </details>
+
+    <a href="#" class="block text-lg border-b border-gray-300 pb-3">Blogs</a>
+
+  </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+  const navbar = document.getElementById('mobileNavbar');
+  const menuToggle = document.getElementById('menuToggle');
+  const fullscreenMenu = document.getElementById('fullscreenMenu');
+  const menuClose = document.getElementById('menuClose');
+
+  // scroll effect: اضيف ظل بس
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.classList.add('shadow-md');
+    } else {
+      navbar.classList.remove('shadow-md');
+    }
+  });
+
+  menuToggle.onclick = () => {
+    fullscreenMenu.classList.add('h-screen','opacity-100');
+    document.body.style.overflow = 'hidden';
+  };
+
+  menuClose.onclick = () => {
+    fullscreenMenu.classList.remove('h-screen','opacity-100');
+    document.body.style.overflow = 'auto';
+  };
+</script>
+  </div>
+
+<!-- SEARCH -->
+<div class="px-5 pt-15">
+  <div id="searchBox"
+       class="flex items-center gap-4 bg-[#f1f1f1] rounded-full px-5 py-3 cursor-text"
+       onclick="openSearch()">
+
+    <i class="fa-solid fa-magnifying-glass text-gray-500 text-sm"></i>
+
+    <!-- TEXT -->
+    <div id="searchText" class="flex flex-col leading-tight">
+      <span class="text-sm font-semibold">Find Your New</span>
+      <span class="text-xs text-gray-400">Properties & More</span>
+    </div>
+
+    <!-- INPUT -->
+    <input id="searchInput"
+           type="text"
+           placeholder="Search properties..."
+           class="hidden bg-transparent outline-none text-sm w-full"/>
+
+    <i class="fa-solid fa-sliders text-gray-600 ml-auto"></i>
+  </div>
+
+  <!-- TABS -->
+  <div class="flex gap-3 mt-5 overflow-x-auto">
+    <button class="flex items-center gap-2 px-6 py-2 rounded-full bg-black text-white text-sm">
+      <i class="fa-solid fa-house"></i> Home
+    </button>
+    <button class="flex items-center gap-2 px-6 py-2 rounded-full bg-white text-gray-500 text-sm">
+      <i class="fa-solid fa-hotel"></i> Hotel
+    </button>
+    <button class="flex items-center gap-2 px-6 py-2 rounded-full bg-white text-gray-500 text-sm">
+      <i class="fa-solid fa-building"></i> Apartment
+    </button>
+    <button class="flex items-center gap-2 px-6 py-2 rounded-full bg-white text-gray-500 text-sm">
+      <i class="fa-solid fa-briefcase"></i> Office
+    </button>
+    <button class="flex items-center gap-2 px-6 py-2 rounded-full bg-white text-gray-500 text-sm">
+      <i class="fa-solid fa-briefcase"></i> Office
+    </button>
+    <button class="flex items-center gap-2 px-6 py-2 rounded-full bg-white text-gray-500 text-sm">
+      <i class="fa-solid fa-briefcase"></i> Office
+    </button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="px-5 mt-6 pb-28 space-y-5">
+
+  <div class="flex justify-between items-center">
+    <h2 class="text-lg font-semibold">Top Properties</h2>
+    <span class="text-sm text-gray-400">See all</span>
+  </div>
+
+  <!-- CARD -->
+ <div class="group bg-white rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] transition-all duration-500">
+
+  <!-- Image -->
+       <a href="developer.html">
+  <div class="relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+      class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+    />
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+
+    <!-- Discount Badge -->
+    <span class="absolute top-4 left-4 backdrop-blur-md bg-white/20 border border-white/30 text-white text-[11px] font-medium px-4 py-1.5 rounded-full tracking-wide">
+      OFF 15%
+    </span>
+
+    <!-- Wishlist -->
+    <button class="absolute top-4 right-4 w-10 h-10 rounded-full backdrop-blur-md bg-white/20 border border-white/30 flex items-center justify-center hover:bg-white/30 transition">
+      <i class="fa-regular fa-heart text-white text-sm"></i>
+    </button>
+  </div>
+    </a>
+       <a href="developer.html">
+  <div class="relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+      class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+    />
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+
+    <!-- Discount Badge -->
+    <span class="absolute top-4 left-4 backdrop-blur-md bg-white/20 border border-white/30 text-white text-[11px] font-medium px-4 py-1.5 rounded-full tracking-wide">
+      OFF 15%
+    </span>
+
+    <!-- Wishlist -->
+    <button class="absolute top-4 right-4 w-10 h-10 rounded-full backdrop-blur-md bg-white/20 border border-white/30 flex items-center justify-center hover:bg-white/30 transition">
+      <i class="fa-regular fa-heart text-white text-sm"></i>
+    </button>
+  </div>
+    </a>
+       <a href="developer.html">
+  <div class="relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+      class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+    />
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+
+    <!-- Discount Badge -->
+    <span class="absolute top-4 left-4 backdrop-blur-md bg-white/20 border border-white/30 text-white text-[11px] font-medium px-4 py-1.5 rounded-full tracking-wide">
+      OFF 15%
+    </span>
+
+    <!-- Wishlist -->
+    <button class="absolute top-4 right-4 w-10 h-10 rounded-full backdrop-blur-md bg-white/20 border border-white/30 flex items-center justify-center hover:bg-white/30 transition">
+      <i class="fa-regular fa-heart text-white text-sm"></i>
+    </button>
+  </div>
+    </a>
+       <a href="developer.html">
+  <div class="relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+      class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+    />
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+
+    <!-- Discount Badge -->
+    <span class="absolute top-4 left-4 backdrop-blur-md bg-white/20 border border-white/30 text-white text-[11px] font-medium px-4 py-1.5 rounded-full tracking-wide">
+      OFF 15%
+    </span>
+
+    <!-- Wishlist -->
+    <button class="absolute top-4 right-4 w-10 h-10 rounded-full backdrop-blur-md bg-white/20 border border-white/30 flex items-center justify-center hover:bg-white/30 transition">
+      <i class="fa-regular fa-heart text-white text-sm"></i>
+    </button>
+  </div>
+    </a>
+       <a href="developer.html">
+  <div class="relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+      class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+    />
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+
+    <!-- Discount Badge -->
+    <span class="absolute top-4 left-4 backdrop-blur-md bg-white/20 border border-white/30 text-white text-[11px] font-medium px-4 py-1.5 rounded-full tracking-wide">
+      OFF 15%
+    </span>
+
+    <!-- Wishlist -->
+    <button class="absolute top-4 right-4 w-10 h-10 rounded-full backdrop-blur-md bg-white/20 border border-white/30 flex items-center justify-center hover:bg-white/30 transition">
+      <i class="fa-regular fa-heart text-white text-sm"></i>
+    </button>
+  </div>
+    </a>
+       <a href="developer.html">
+  <div class="relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800"
+      class="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+    />
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+
+    <!-- Discount Badge -->
+    <span class="absolute top-4 left-4 backdrop-blur-md bg-white/20 border border-white/30 text-white text-[11px] font-medium px-4 py-1.5 rounded-full tracking-wide">
+      OFF 15%
+    </span>
+
+    <!-- Wishlist -->
+    <button class="absolute top-4 right-4 w-10 h-10 rounded-full backdrop-blur-md bg-white/20 border border-white/30 flex items-center justify-center hover:bg-white/30 transition">
+      <i class="fa-regular fa-heart text-white text-sm"></i>
+    </button>
+  </div>
+    </a>
+
+  <!-- Content -->
+  <div class="p-6 space-y-4">
+
+    <!-- Title + Price -->
+    <div class="flex items-center justify-between">
+      <h3 class="text-[15px] font-semibold text-gray-900 tracking-tight">
+        24 Oak Street, London
+      </h3>
+      <span class="text-[15px] font-bold text-gray-900">
+        $28.6k
+      </span>
+    </div>
+
+    <!-- Divider -->
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+    <!-- Features -->
+    <div class="grid grid-cols-4 text-[11px] text-gray-500 gap-2">
+
+      <div class="flex flex-col items-center gap-1">
+        <i class="fa-solid fa-layer-group text-gray-700"></i>
+        <span>1 Floor</span>
+      </div>
+
+      <div class="flex flex-col items-center gap-1">
+        <i class="fa-solid fa-bed text-gray-700"></i>
+        <span>4 Beds</span>
+      </div>
+
+      <div class="flex flex-col items-center gap-1">
+        <i class="fa-solid fa-bath text-gray-700"></i>
+        <span>2 Bath</span>
+      </div>
+
+      <div class="flex flex-col items-center gap-1">
+        <i class="fa-solid fa-star text-yellow-400"></i>
+        <span class="font-medium text-gray-700">5.0</span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[55%]
+            glass rounded-full py-4 flex justify-around shadow-2xl">
+
+  <i class="fa-solid fa-house text-[#6b2b6f] text-lg"></i>
+  <i class="fa-regular fa-heart text-white -600 text-lg"></i>
+  <i class="fa-solid fa-gear text-white -600 text-lg"></i>
+  <i class="fa-regular fa-comment text-white 600 text-lg"></i>
+</div>
+
+<script>
+function openSearch(){
+  document.getElementById('searchText').classList.add('hidden');
+  const input = document.getElementById('searchInput');
+  input.classList.remove('hidden');
+  input.focus();
+}
+</script>
+
+<footer class="bg-white rounded-t-3xl shadow-sm mt-  px-6 md:px-16 lg:px-24 pt-12 pb-8">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-8">
+
+      <!-- LEFT SIDE -->
+     <div class="col-span-2 sm:col-span-1 flex flex-col gap-3">
+  <img src="imgg/Evera Development.png" alt="EMS Development" class="max-w-[150px] w-auto h-auto">
+  <p class="text-sm text-gray-500 max-w-xs">
+    Digital transformation that really works.
+  </p>
+</div>
+
+      <!-- COMPANY LINKS -->
+      <div>
+        <h3 class="font-semibold text-gray-800 mb-3">Company</h3>
+        <ul class="space-y-2 text-gray-500">
+          <li>About Us</li>
+          <li>Services</li>
+          <li>Testimonials</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <!-- NAVIGATION LINKS -->
+      <div>
+        <h3 class="font-semibold text-gray-800 mb-3">Navigation</h3>
+        <ul class="space-y-2 text-gray-500">
+          <li>Main Benefits</li>
+          <li>Our Services</li>
+          <li>Why Salesforce</li>
+          <li>Testimonials</li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+        <h3 class="font-semibold text-gray-800 mb-3">Contact</h3>
+        <ul class="space-y-3 text-gray-500">
+          <li class="flex items-center gap-2"><i class="fa-regular fa-envelope text-gray-400"></i> info@azimute.com</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-gray-400"></i> +351 123 456 789</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-gray-400"></i> Lisbon, Portugal</li>
+        </ul>
+      </div>
+
+      <!-- LANGUAGE SELECT + SOCIALS -->
+      <div class="col-span-2 sm:col-span-1 flex flex-col items-start gap-6">
+      
+
+        <!-- SOCIALS -->
+<div class="flex gap-3 text-gray-600">
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-linkedin-in text-lg"></i>
+  </a>
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-instagram text-lg"></i>
+  </a>
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-facebook-f text-lg"></i>
+  </a>
+  <a href="#" class="w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-gray-50">
+    <i class="fab fa-youtube text-lg"></i>
+  </a>
+</div>
+      </div>
+    </div>
+
+    <!-- FOOTER BOTTOM -->
+    <div class="border-t border-gray-200 mt-10 pt-5 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+      <p>© 2025 Azimute. All rights reserved.</p>
+      <div class="flex gap-5 mt-3 md:mt-0">
+        <a href="#" class="hover:text-gray-600">Terms & Conditions</a>
+        <a href="#" class="hover:text-gray-600">Privacy Policy</a>
+        <a href="#" class="hover:text-gray-600">Cookies</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
